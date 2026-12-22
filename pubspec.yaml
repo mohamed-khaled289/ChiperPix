@@ -1,0 +1,54 @@
+name: chiperpix
+description: "ChiperPix - encrypt, protect and share your images safely."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # أيقونات iOS الافتراضية اللي بتيجي مع أي مشروع فلاتر جديد.
+  cupertino_icons: ^1.0.8
+
+  # تحويل مقاسات التصميم (395 × 854) لوحدات تتظبط على أي شاشة.
+  flutter_screenutil: ^5.9.3
+  flutter_svg: ^2.6.0
+
+  # اختيار الملفات من الجهاز وحفظ الناتج (موبايل وويب).
+  file_picker: ^13.6.3
+
+  # التشفير الحقيقي: AES-GCM مع PBKDF2.
+  cryptography: ^2.9.0
+
+  # فك ترميز PNG (Dart خالص) لقراءة بكسلات صورة الضوضاء
+  # لو اتحفظت تاني بأداة تانية من غير ما البكسلات تتغير.
+  image: ^4.5.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  # بنسجّل الفولدرين نفسهم مش الملفات، عشان أي صورة
+  # جديدة تتحط فيهم تلاقيها متسجّلة على طول.
+  assets:
+    - assets/images/
+    - assets/icons/
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
