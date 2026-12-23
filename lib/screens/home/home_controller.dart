@@ -208,6 +208,32 @@ class HomeController extends ChangeNotifier {
     }
   }
 
+  /// حفظ الصورة المستعادة بعد فك تشفير ناجح.
+  Future<HomeActionOutcome> saveRestoredImage() async {
+    final bytes = _restoredBytes;
+    if (bytes == null) {
+      return const HomeActionOutcome(message: 'Decrypt an image first.');
+    }
+    try {
+      final saved = await FilePicker.saveFile(
+        fileName: _restoredName ?? 'decrypted_image',
+        bytes: bytes,
+        dialogTitle: 'Download Image',
+      );
+      if (saved == null) return const HomeActionOutcome();
+      return const HomeActionOutcome(message: 'File saved successfully.');
+    } on UnsupportedError {
+      return const HomeActionOutcome(
+        message: 'Saving files is not supported on this device.',
+      );
+    } catch (error) {
+      debugPrint('ChiperPix: saving the image failed: $error');
+      return const HomeActionOutcome(
+        message: 'Could not save the file. Try another location.',
+      );
+    }
+  }
+
   void _notify() {
     if (_disposed) return;
     notifyListeners();

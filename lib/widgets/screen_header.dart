@@ -44,7 +44,14 @@ class ScreenHeader extends StatelessWidget {
                 ),
               ),
             ),
-          Text(title, style: AppTextStyles.screenTitle),
+          SizedBox(
+            width: AppSpacing.headerTitleWidth,
+            child: Text(
+              title,
+              style: AppTextStyles.screenTitle,
+              textAlign: TextAlign.left,
+            ),
+          ),
         ],
       ),
     );

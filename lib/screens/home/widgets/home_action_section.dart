@@ -14,6 +14,7 @@ class HomeActionSection extends StatelessWidget {
     required this.isWorking,
     required this.showSuccess,
     required this.onSubmit,
+    required this.onSave,
     super.key,
   });
 
@@ -32,15 +33,18 @@ class HomeActionSection extends StatelessWidget {
   /// بيتنده وقت ما المستخدم يدوس على الزر.
   final VoidCallback onSubmit;
 
+  /// حفظ الصورة بعد فك التشفير.
+  final VoidCallback onSave;
+
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (showSuccess) ...[
-          const DecryptSuccessStrip(),
-          SizedBox(height: AppSpacing.passwordFieldTopGap),
-        ],
+        SizedBox(
+          height: AppSpacing.successStripSlotHeight,
+          child: showSuccess ? const DecryptSuccessStrip() : null,
+        ),
         PasswordField(controller: passwordController),
         SizedBox(height: AppSpacing.actionButtonTopGap),
         PrimaryGradientButton(
@@ -49,6 +53,22 @@ class HomeActionSection extends StatelessWidget {
           gradient: AppColors.actionButtonGradient,
           isLoading: isWorking,
           onPressed: onSubmit,
+        ),
+        SizedBox(height: AppSpacing.saveButtonTopGap),
+        SizedBox(
+          height: AppSpacing.downloadButtonHeight,
+          child: showSuccess
+              ? PrimaryGradientButton(
+                  label: 'Download Image',
+                  icon: AppIcons.download,
+                  gradient: AppColors.downloadGradient,
+                  height: AppSpacing.downloadButtonHeight,
+                  radius: AppSpacing.downloadButtonRadius,
+                  minWidth: 0,
+                  textStyle: AppTextStyles.downloadButton,
+                  onPressed: onSave,
+                )
+              : null,
         ),
         SizedBox(height: AppSpacing.bottomSafeGap),
       ],

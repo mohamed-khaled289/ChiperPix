@@ -61,6 +61,13 @@ class _HomeScreenState extends State<HomeScreen> {
     if (message != null) _showMessage(message);
   }
 
+  Future<void> _saveRestored() async {
+    final outcome = await _controller.saveRestoredImage();
+    if (!mounted) return;
+    final message = outcome.message;
+    if (message != null) _showMessage(message);
+  }
+
   /// تبديل التاب بيدوي، والحالة اللي جاية من شاشة النتيجة
   /// بتخلص مع أول تبديل.
   void _changeTab(int index) {
@@ -158,6 +165,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           isWorking: _controller.isWorking,
                           showSuccess: _controller.decryptSucceeded,
                           onSubmit: () => _run(_submit),
+                          onSave: () => _run(_saveRestored),
                         ),
                       ],
                     ),
