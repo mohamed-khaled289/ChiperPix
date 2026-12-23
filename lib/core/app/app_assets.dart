@@ -15,6 +15,12 @@ abstract final class AppAssets {
   /// علامة تاب فك التشفير في الصندوق وهو فاضي PNG بجودة 4x من التصميم.
   static const importGlyph = 'assets/images/image_placeholder.png';
 
+  /// أيقونة الكاميرا الأصلية من التصميم PNG بجودة 4x.
+  static const cameraIcon = 'assets/images/camera.png';
+
+  /// أيقونة استيراد الصورة الأصلية من التصميم PNG بجودة 4x.
+  static const importImageIcon = 'assets/images/import_image.png';
+
   /// أيقونات كارت التفاصيل الأصلية من التصميم (SVG).
   static const keyDerivationIcon = 'assets/icons/key_derivation.svg';
   static const entropyIcon = 'assets/icons/entropy.svg';

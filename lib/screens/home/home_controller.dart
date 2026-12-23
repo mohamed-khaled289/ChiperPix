@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
@@ -137,6 +138,22 @@ class HomeController extends ChangeNotifier {
       );
     }
     return _acceptFile(ImportedFile(name: picked.name, bytes: bytes));
+  }
+
+  /// التقاط صورة بالكاميرا لتاب التشفير.
+  Future<HomeActionOutcome> takePhoto() async {
+    final XFile? photo;
+    try {
+      photo = await ImagePicker().pickImage(source: ImageSource.camera);
+    } catch (error) {
+      debugPrint('ChiperPix: could not open the camera: $error');
+      return const HomeActionOutcome(
+        message: 'Could not open the camera. Please try again.',
+      );
+    }
+    if (photo == null) return const HomeActionOutcome();
+    final bytes = await photo.readAsBytes();
+    return _acceptFile(ImportedFile(name: photo.name, bytes: bytes));
   }
 
   /// قبول ملف اتقرأ من أي مصدر: بيتحط في الصندوق والحالة بتتصفّر.

@@ -61,6 +61,13 @@ class _HomeScreenState extends State<HomeScreen> {
     if (message != null) _showMessage(message);
   }
 
+  Future<void> _takePhoto() async {
+    final outcome = await _controller.takePhoto();
+    if (!mounted) return;
+    final message = outcome.message;
+    if (message != null) _showMessage(message);
+  }
+
   Future<void> _saveRestored() async {
     final outcome = await _controller.saveRestoredImage();
     if (!mounted) return;
@@ -158,6 +165,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           restoredBytes: _controller.restoredBytes,
                           restoredName: _controller.restoredName,
                           onPickFile: () => _run(_pickFile),
+                          onTakePhoto: () => _run(_takePhoto),
                         ),
                         HomeActionSection(
                           isEncrypt: _controller.isEncrypt,

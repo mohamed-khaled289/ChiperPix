@@ -62,6 +62,12 @@ abstract final class AppSpacing {
 
   // صندوق إدخال الملف المتقطع.
   static double get dropZoneTop => 58.h;
+  static double get addImageCardHeight => 197.h;
+  static double get addImageCardRadius => 16.r;
+  static double get addImageTileHeight => 100.h;
+  static double get addImageTileRadius => 10.r;
+  static double get addImageTileGap => 17.w;
+  static double get addImageIconSize => 16.r;
   static double get dropZoneHeight => 200.h;
   static double get dropZoneRadius => 20.r;
   static double get dropZoneBorderWidth => 1.5.r;

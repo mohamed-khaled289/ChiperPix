@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/core.dart';
 import '../../../models/imported_file.dart';
+import '../../../widgets/add_image_card.dart';
 import '../../../widgets/import_drop_zone.dart';
 import '../../../widgets/screen_header.dart';
 import '../../../widgets/segmented_tab_bar.dart';
@@ -17,6 +18,7 @@ class HomeTopSection extends StatelessWidget {
     required this.onTabChanged,
     required this.pickedFile,
     required this.onPickFile,
+    required this.onTakePhoto,
     this.restoredBytes,
     this.restoredName,
     super.key,
@@ -43,6 +45,9 @@ class HomeTopSection extends StatelessWidget {
   /// بيتنده وقت ما المستخدم يدوس على صندوق الملف.
   final VoidCallback onPickFile;
 
+  /// بيتنده وقت ما المستخدم يختار التصوير بالكاميرا.
+  final VoidCallback onTakePhoto;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -60,36 +65,30 @@ class HomeTopSection extends StatelessWidget {
           onChanged: onTabChanged,
         ),
         SizedBox(height: AppSpacing.dropZoneTop),
-        Padding(
-          padding: const EdgeInsets.all(17.5),
-          child: ImportDropZone(
-            emptyMark: isEncrypt
-                ? Padding(
-                    padding: const EdgeInsets.only(top: 8.0),
-                    child: Image.asset(
-                      AppAssets.importPlaceholder,
-                      width: 127,
-                      height: AppSpacing.dropZoneLogoHeight,
-                    ),
-                  )
-                : Image.asset(
-                    AppAssets.importGlyph,
-                    width: AppSpacing.dropZoneGlyphSize,
-                    height: AppSpacing.dropZoneGlyphSize,
-                  ),
-            title: isEncrypt ? 'Import image' : 'Import Encrypted Package',
-            subtitle: isEncrypt
-                ? 'Choose a photo from your device'
-                : 'Choose your encrypted file',
+        if (isEncrypt)
+          AddImageCard(
             selectedFile: pickedFile,
-            restoredBytes: restoredBytes,
-            restoredName: restoredName,
-            onTap: onPickFile,
-            subtitleStyle: isEncrypt
-                ? null
-                : AppTextStyles.dropZoneSubtitleDecrypt,
+            onTakePhoto: onTakePhoto,
+            onImport: onPickFile,
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.all(17.5),
+            child: ImportDropZone(
+              emptyMark: Image.asset(
+                AppAssets.importGlyph,
+                width: AppSpacing.dropZoneGlyphSize,
+                height: AppSpacing.dropZoneGlyphSize,
+              ),
+              title: 'Import Encrypted Package',
+              subtitle: 'Choose your encrypted file',
+              selectedFile: pickedFile,
+              restoredBytes: restoredBytes,
+              restoredName: restoredName,
+              onTap: onPickFile,
+              subtitleStyle: AppTextStyles.dropZoneSubtitleDecrypt,
+            ),
           ),
-        ),
       ],
     );
   }
