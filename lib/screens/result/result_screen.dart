@@ -75,11 +75,11 @@ class ResultScreen extends StatelessWidget {
                     SizedBox(height: AppSpacing.detailCardTop),
                   ] else
                     const Spacer(),
-                  _buildDownloadButton(context),
                   if (_isEncrypt) ...[
-                    SizedBox(height: AppSpacing.resultSubtitleTopGap),
                     _buildContinueButton(context),
+                    SizedBox(height: AppSpacing.resultSubtitleTopGap),
                   ],
+                  _buildDownloadButton(context),
                   SizedBox(height: AppSpacing.bottomSafeGap),
                 ],
               ),
