@@ -52,6 +52,7 @@ class HomeActionSection extends StatelessWidget {
           icon: AppIcons.lockFilled,
           gradient: AppColors.actionButtonGradient,
           isLoading: isWorking,
+          labelWidth: AppSpacing.actionButtonLabelWidth,
           onPressed: onSubmit,
         ),
         SizedBox(height: AppSpacing.saveButtonTopGap),

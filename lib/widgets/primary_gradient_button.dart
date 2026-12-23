@@ -18,6 +18,7 @@ class PrimaryGradientButton extends StatelessWidget {
     this.minWidth,
     this.textStyle,
     this.isLoading = false,
+    this.labelWidth,
     super.key,
   });
 
@@ -38,6 +39,10 @@ class PrimaryGradientButton extends StatelessWidget {
 
   /// بيرسم دايرة صغيرة مكان الأيقونة وقت الشغل.
   final bool isLoading;
+
+  /// عرض ثابت للنص عشان الأيقونة والكلام ما يتحركوش
+  /// لما النص يتغير بين التابين.
+  final double? labelWidth;
 
   bool get _isEnabled => onPressed != null && !isLoading;
 
@@ -87,14 +92,26 @@ class PrimaryGradientButton extends StatelessWidget {
                 ),
                 SizedBox(width: AppSpacing.actionIconGap),
               ],
-              Flexible(
-                child: Text(
-                  label,
-                  style: textStyle ?? AppTextStyles.actionButton,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+              if (labelWidth != null)
+                SizedBox(
+                  width: labelWidth,
+                  child: Text(
+                    label,
+                    style: textStyle ?? AppTextStyles.actionButton,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.left,
+                  ),
+                )
+              else
+                Flexible(
+                  child: Text(
+                    label,
+                    style: textStyle ?? AppTextStyles.actionButton,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
-              ),
             ],
           ),
         ),

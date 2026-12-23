@@ -158,6 +158,7 @@ abstract final class AppSpacing {
   static double get successStripSlotHeight => 52.h;
   static double get saveButtonTopGap => 12.h;
   static double get headerTitleWidth => 190.w;
+  static double get actionButtonLabelWidth => 132.w;
   static double get successStripIconSize => 32.r;
   static double get successStripTextSize => 18.sp;
   static double get successStripGap => 25.w;
