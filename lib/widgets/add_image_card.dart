@@ -36,7 +36,7 @@ class AddImageCard extends StatelessWidget {
               onTap: onImport,
               behavior: HitTestBehavior.opaque,
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Expanded(
                     child: ClipRRect(
@@ -44,7 +44,7 @@ class AddImageCard extends StatelessWidget {
                       child: Image.memory(file.bytes, fit: BoxFit.contain),
                     ),
                   ),
-                  SizedBox(height: 8.h),
+                  SizedBox(height: 9.h),
                   Text(
                     '${file.name} — tap to change',
                     maxLines: 1,
@@ -128,12 +128,13 @@ class _OptionTile extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            SizedBox(height: 13.h),
             Image.asset(
               icon,
               width: AppSpacing.addImageIconSize,
               height: AppSpacing.addImageIconSize,
             ),
-            SizedBox(height: 8.h),
+            SizedBox(height: 9.h),
             Text(
               title,
               style: const TextStyle(

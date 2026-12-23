@@ -29,11 +29,12 @@ class ResultScreen extends StatelessWidget {
   bool get _isEncrypt => mode.isEncrypt;
 
   String get _title => _isEncrypt
-      ? 'Image Encrypted Successfully!'
+      ? 'Image Encrypted Successfully'
       : 'Image Decrypted Successfully!';
 
-  String get _subtitle =>
-      _isEncrypt ? 'Your image is now secure.' : 'Your image is ready to use.';
+  String get _subtitle => _isEncrypt
+      ? 'Your image is now secure.'
+      : 'Your original image is ready.';
 
   String get _downloadLabel =>
       _isEncrypt ? 'Download Encrypted Package' : 'Download Image';
@@ -60,16 +61,25 @@ class ResultScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SizedBox(height: AppSpacing.resultHeaderTop),
-                  const ScreenHeader(title: 'Encryption Result'),
+                  ScreenHeader(
+                    title: _isEncrypt
+                        ? 'Encryption Result'
+                        : 'Decryption Result',
+                  ),
                   SizedBox(height: AppSpacing.resultImageTop),
                   _buildNoisePreview(context),
                   _buildStatusText(),
-                  SizedBox(height: AppSpacing.detailCardTop),
-                  _buildDetailCard(),
-                  SizedBox(height: AppSpacing.detailCardTop),
+                  if (_isEncrypt) ...[
+                    SizedBox(height: AppSpacing.detailCardTop),
+                    _buildDetailCard(),
+                    SizedBox(height: AppSpacing.detailCardTop),
+                  ] else
+                    const Spacer(),
                   _buildDownloadButton(context),
-                  SizedBox(height: AppSpacing.resultSubtitleTopGap),
-                  _buildContinueButton(context),
+                  if (_isEncrypt) ...[
+                    SizedBox(height: AppSpacing.resultSubtitleTopGap),
+                    _buildContinueButton(context),
+                  ],
                   SizedBox(height: AppSpacing.bottomSafeGap),
                 ],
               ),
@@ -155,7 +165,6 @@ class ResultScreen extends StatelessWidget {
   Widget _buildStatusText() {
     return Column(
       children: [
-        const SuccessBadge(),
         SizedBox(height: AppSpacing.resultTitleTopGap),
         Text(
           _title,

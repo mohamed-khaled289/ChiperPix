@@ -46,7 +46,7 @@ class ImportPackageCard extends StatelessWidget {
                       child: Image.memory(restored, fit: BoxFit.contain),
                     ),
                   ),
-                  SizedBox(height: 8.h),
+                  SizedBox(height: 9.h),
                   Text(
                     '${restoredName ?? ''} — tap to change',
                     maxLines: 1,
@@ -85,12 +85,13 @@ class ImportPackageCard extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
+                            SizedBox(height: 13.h),
                             Image.asset(
                               AppAssets.importImageIcon,
                               width: AppSpacing.addImageIconSize,
                               height: AppSpacing.addImageIconSize,
                             ),
-                            SizedBox(height: 8.h),
+                            SizedBox(height: 9.h),
                             Text(
                               file == null ? 'Import Image' : file.name,
                               maxLines: 1,

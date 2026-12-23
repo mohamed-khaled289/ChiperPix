@@ -205,16 +205,13 @@ class HomeController extends ChangeNotifier {
         return HomeActionOutcome(message: result.error);
       }
 
-      if (encrypting) {
-        _notify();
-        return HomeActionOutcome(result: result);
+      if (!encrypting) {
+        _restoredBytes = result.payload;
+        _restoredName = EncryptionService.restoredNameFor(file.name);
+        _decryptSucceeded = true;
       }
-
-      _restoredBytes = result.payload;
-      _restoredName = EncryptionService.restoredNameFor(file.name);
-      _decryptSucceeded = true;
       _notify();
-      return const HomeActionOutcome();
+      return HomeActionOutcome(result: result);
     } catch (error) {
       debugPrint('ChiperPix: the operation failed: $error');
       _isWorking = false;

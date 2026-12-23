@@ -101,7 +101,9 @@ class _HomeScreenState extends State<HomeScreen> {
       AppRoutes.result,
       arguments: ResultRouteArguments(
         result: result,
-        mode: EncryptionMode.encrypt,
+        mode: _controller.isEncrypt
+            ? EncryptionMode.encrypt
+            : EncryptionMode.decrypt,
       ),
     );
     if (!mounted || next == null) return;
