@@ -155,7 +155,7 @@ abstract final class AppSpacing {
 
   // شريط نجاح فك التشفير تحت الزر.
   static double get successStripTop => 0.h;
-  static double get successStripSlotHeight => 52.h;
+  static double get successStripSlotHeight => 44.h;
   static double get saveButtonTopGap => 12.h;
   static double get headerTitleWidth => 190.w;
   static double get actionButtonLabelWidth => 132.w;
@@ -165,7 +165,7 @@ abstract final class AppSpacing {
 
   /// المسافة من آخر عنصر لآخر الشاشة، بعد ما SafeArea
   /// بتشيل مساحة زرار الهوم على الآيفون.
-  static double get bottomSafeGap => 31.h;
+  static double get bottomSafeGap => 16.h;
 
   /// الخط الفاصل في كارت التفاصيل خط شعرة، فبيفضل 1 بكسل
   /// منطقي على كل الأجهزة: لو اتكبّر مع الشاشة هيبقى خط تقيل

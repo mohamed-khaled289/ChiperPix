@@ -67,6 +67,7 @@ class HomeActionSection extends StatelessWidget {
                   radius: AppSpacing.downloadButtonRadius,
                   minWidth: 0,
                   textStyle: AppTextStyles.downloadButton,
+                  labelWidth: AppSpacing.actionButtonLabelWidth,
                   onPressed: onSave,
                 )
               : null,
