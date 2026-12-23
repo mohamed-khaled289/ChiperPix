@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../core/core.dart';
 import '../../../models/imported_file.dart';
 import '../../../widgets/add_image_card.dart';
-import '../../../widgets/import_drop_zone.dart';
+import '../../../widgets/import_package_card.dart';
 import '../../../widgets/screen_header.dart';
 import '../../../widgets/segmented_tab_bar.dart';
 
@@ -72,22 +72,11 @@ class HomeTopSection extends StatelessWidget {
             onImport: onPickFile,
           )
         else
-          Padding(
-            padding: const EdgeInsets.all(17.5),
-            child: ImportDropZone(
-              emptyMark: Image.asset(
-                AppAssets.importGlyph,
-                width: AppSpacing.dropZoneGlyphSize,
-                height: AppSpacing.dropZoneGlyphSize,
-              ),
-              title: 'Import Encrypted Package',
-              subtitle: 'Choose your encrypted file',
-              selectedFile: pickedFile,
-              restoredBytes: restoredBytes,
-              restoredName: restoredName,
-              onTap: onPickFile,
-              subtitleStyle: AppTextStyles.dropZoneSubtitleDecrypt,
-            ),
+          ImportPackageCard(
+            selectedFile: pickedFile,
+            restoredBytes: restoredBytes,
+            restoredName: restoredName,
+            onImport: onPickFile,
           ),
       ],
     );

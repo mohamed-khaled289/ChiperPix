@@ -94,9 +94,9 @@ abstract final class AppTextStyles {
     fontSize: AppSpacing.splashTitleSize,
     fontFamily: 'Poppins',
     fontWeight: FontWeight.w700,
-    color: const Color(0xB3FFFFFF),
+    color: AppColors.white,
     letterSpacing: 1.5.sp,
-    height: 46 / 50,
+    height: 60 / 40,
   );
 
   /// السطر اللي تحت اسم التطبيق.

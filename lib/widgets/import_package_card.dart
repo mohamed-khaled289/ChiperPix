@@ -1,0 +1,125 @@
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../core/core.dart';
+import '../models/imported_file.dart';
+
+/// كارت Import Encrypted Package من screen 7.
+class ImportPackageCard extends StatelessWidget {
+  const ImportPackageCard({
+    required this.onImport,
+    this.selectedFile,
+    this.restoredBytes,
+    this.restoredName,
+    super.key,
+  });
+
+  final VoidCallback onImport;
+  final ImportedFile? selectedFile;
+  final Uint8List? restoredBytes;
+  final String? restoredName;
+
+  @override
+  Widget build(BuildContext context) {
+    final file = selectedFile;
+    final restored = restoredBytes;
+    return Container(
+      height: AppSpacing.addImageCardHeight,
+      padding: EdgeInsets.symmetric(horizontal: 19.w, vertical: 16.h),
+      decoration: BoxDecoration(
+        color: AppColors.tabInactive.withValues(alpha: 0.5725),
+        border: Border.all(color: AppColors.cardBorder),
+        borderRadius: BorderRadius.circular(AppSpacing.addImageCardRadius),
+      ),
+      child: GestureDetector(
+        onTap: onImport,
+        behavior: HitTestBehavior.opaque,
+        child: restored != null
+            ? Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(10.r),
+                      child: Image.memory(restored, fit: BoxFit.contain),
+                    ),
+                  ),
+                  SizedBox(height: 8.h),
+                  Text(
+                    '${restoredName ?? ''} — tap to change',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.white,
+                    ),
+                  ),
+                ],
+              )
+            : Column(
+                children: [
+                  const Text(
+                    'Import Encrypted Package',
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.white,
+                      height: 24 / 16,
+                    ),
+                  ),
+                  SizedBox(height: 14.h),
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.tabInactive.withValues(alpha: 0.7333),
+                        border: Border.all(color: AppColors.cardBorder),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.addImageTileRadius,
+                        ),
+                      ),
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Image.asset(
+                              AppAssets.importImageIcon,
+                              width: AppSpacing.addImageIconSize,
+                              height: AppSpacing.addImageIconSize,
+                            ),
+                            SizedBox(height: 8.h),
+                            Text(
+                              file == null ? 'Import Image' : file.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontFamily: 'Inter',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.white,
+                                height: 24 / 12,
+                              ),
+                            ),
+                            const Text(
+                              'Choose Your Encrypted File',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontSize: 8,
+                                color: Color(0xFFD6D6D6),
+                                height: 24 / 8,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
