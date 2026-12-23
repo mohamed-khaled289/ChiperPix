@@ -101,7 +101,7 @@ class ImportPackageCard extends StatelessWidget {
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.white,
-                                height: 24 / 12,
+                                height: 1.2,
                               ),
                             ),
                             const Text(
@@ -110,7 +110,7 @@ class ImportPackageCard extends StatelessWidget {
                                 fontFamily: 'Inter',
                                 fontSize: 8,
                                 color: Color(0xFFD6D6D6),
-                                height: 24 / 8,
+                                height: 1.2,
                               ),
                             ),
                           ],
