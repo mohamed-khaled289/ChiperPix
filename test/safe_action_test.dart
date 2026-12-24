@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:chiperpix/core/util/safe_action.dart';
+import 'package:chiperpix/helpers/safe_action.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -2,7 +2,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/core.dart';
-import '../../core/util/safe_action.dart';
+import '../../helpers/safe_action.dart';
 import '../../models/encryption_result.dart';
 import '../../models/imported_file.dart';
 import '../../services/encrypted_png.dart';
