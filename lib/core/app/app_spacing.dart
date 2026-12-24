@@ -113,7 +113,7 @@ abstract final class AppSpacing {
   static double get actionButtonTextSize => 14.sp;
   static double get actionButtonPadding => 22.w;
   static double get actionIconSize => 20.r;
-  static double get actionIconGap => 12.w;
+  static double get actionIconGap => 28.w;
 
   /// دايرة الانتظار الصغيرة اللي بتظهر مكان الأيقونة وقت الشغل.
   static double get loadingIndicatorSize => 18.r;
@@ -181,7 +181,7 @@ abstract final class AppSpacing {
 
   /// المسافة من آخر عنصر لآخر الشاشة، بعد ما SafeArea
   /// بتشيل مساحة زرار الهوم على الآيفون.
-  static double get bottomSafeGap => 31.h;
+  static double get bottomSafeGap => 0.h;
 
   /// الخط الفاصل في كارت التفاصيل خط شعرة، فبيفضل 1 بكسل
   /// منطقي على كل الأجهزة: لو اتكبّر مع الشاشة هيبقى خط تقيل

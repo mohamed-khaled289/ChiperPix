@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../core/core.dart';
@@ -42,14 +43,16 @@ class PrimaryGradientButton extends StatelessWidget {
   /// بيرسم دايرة صغيرة مكان الأيقونة وقت الشغل.
   final bool isLoading;
 
-  /// عرض ثابت للنص عشان الأيقونة والكلام ما يتحركوش
-  /// لما النص يتغير بين التابين.
+  /// عرض ثابت للنص لو محتاجينه.
   final double? labelWidth;
 
   /// أيقونة SVG أصلية بدل أيقونة Material.
   final String? svgIcon;
 
   bool get _isEnabled => onPressed != null && !isLoading;
+
+  /// زرار Encrypt / Decrypt اللي الكلمة الأولى فيه بتتغير.
+  bool get _isModeLabel => label == 'Encrypt Image' || label == 'Decrypt Image';
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +102,8 @@ class PrimaryGradientButton extends StatelessWidget {
                     BlendMode.srcIn,
                   ),
                 ),
-                SizedBox(width: AppSpacing.actionIconGap),
+                // المسافة بين أيقونة التحميل والكلام
+                SizedBox(width: 16.w),
               ] else if (iconData != null) ...[
                 Icon(
                   iconData,
@@ -108,7 +112,9 @@ class PrimaryGradientButton extends StatelessWidget {
                 ),
                 SizedBox(width: AppSpacing.actionIconGap),
               ],
-              if (labelWidth != null)
+              if (_isModeLabel)
+                _buildModeLabel()
+              else if (labelWidth != null)
                 SizedBox(
                   width: labelWidth,
                   child: Text(
@@ -128,10 +134,39 @@ class PrimaryGradientButton extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
+              // مساحة قد القفل عشان الكلام يبقى في السنتر
+              if (iconData != null && svgIcon == null)
+                SizedBox(
+                  width: AppSpacing.actionIconSize + AppSpacing.actionIconGap,
+                ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  /// الكلمة الأولى بتاخد عرض الأطول فيهم، فـ Image ما تتحركش.
+  Widget _buildModeLabel() {
+    final style = textStyle ?? AppTextStyles.actionButton;
+    final current = label.split(' ').first;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      textDirection: TextDirection.ltr,
+      children: [
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            for (final word in const ['Encrypt', 'Decrypt'])
+              Opacity(
+                opacity: word == current ? 1 : 0,
+                child: Text(word, style: style),
+              ),
+          ],
+        ),
+        Text(' Image', style: style),
+      ],
     );
   }
 }

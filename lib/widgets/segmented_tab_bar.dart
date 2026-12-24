@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../core/core.dart';
 
@@ -30,7 +31,7 @@ class SegmentedTabBar extends StatelessWidget {
       padding: EdgeInsets.all(AppSpacing.tabBarPadding),
       decoration: BoxDecoration(
         color: AppColors.tabInactive.withValues(alpha: 0.5725),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(8.r),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {

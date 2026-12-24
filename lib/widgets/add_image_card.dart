@@ -155,7 +155,8 @@ class _OptionTile extends StatelessWidget {
               subtitle,
               style: TextStyle(
                 fontFamily: 'Inter',
-                fontSize: 8.sp,
+                fontWeight: FontWeight(800),
+                fontSize: 9.sp,
                 color: Color(0xFFD6D6D6),
                 height: 1.2,
               ),
