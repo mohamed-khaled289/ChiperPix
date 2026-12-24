@@ -181,7 +181,7 @@ abstract final class AppSpacing {
 
   /// المسافة من آخر عنصر لآخر الشاشة، بعد ما SafeArea
   /// بتشيل مساحة زرار الهوم على الآيفون.
-  static double get bottomSafeGap => 0.h;
+  static double get bottomSafeGap => 20.h;
 
   /// الخط الفاصل في كارت التفاصيل خط شعرة، فبيفضل 1 بكسل
   /// منطقي على كل الأجهزة: لو اتكبّر مع الشاشة هيبقى خط تقيل
