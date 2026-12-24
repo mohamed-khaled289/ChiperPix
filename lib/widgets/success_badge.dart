@@ -14,7 +14,7 @@ class SuccessBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final badgeSize = size ?? AppSpacing.resultCheckSize;
+    final badgeSize = size ?? AppSpacing.encryptionResultCheckSize;
 
     return Container(
       width: badgeSize,
