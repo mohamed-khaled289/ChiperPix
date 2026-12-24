@@ -46,13 +46,21 @@ class AddImageCard extends StatelessWidget {
                   ),
                   SizedBox(height: 9.h),
                   Text(
-                    '${file.name} — tap to change',
+                    file.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontFamily: 'Inter',
                       fontWeight: FontWeight.w700,
                       color: AppColors.white,
+                    ),
+                  ),
+                  const Text(
+                    'tap to change',
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 11,
+                      color: Color(0xffD6D6D6),
                     ),
                   ),
                 ],
