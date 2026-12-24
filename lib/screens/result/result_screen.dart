@@ -44,6 +44,7 @@ class ResultScreen extends StatelessWidget {
       result.fileName.isEmpty ? 'chiperpix_package.cpx' : result.fileName;
 
   @override
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -60,25 +61,31 @@ class ResultScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SizedBox(height: AppSpacing.resultHeaderTop),
+                  SizedBox(
+                    height: _isEncrypt
+                        ? AppSpacing.encryptionResultHeaderTop
+                        : AppSpacing.decryptionResultHeaderTop,
+                  ),
                   ScreenHeader(
                     title: _isEncrypt
                         ? 'Encryption Result'
                         : 'Decryption Result',
                   ),
-                  SizedBox(height: AppSpacing.resultImageTop),
+                  SizedBox(
+                    height: _isEncrypt
+                        ? AppSpacing.encryptionResultImageTop
+                        : AppSpacing.decryptionResultImageTop,
+                  ),
                   _buildNoisePreview(context),
                   _buildStatusText(),
                   if (_isEncrypt) ...[
                     SizedBox(height: AppSpacing.detailCardTop),
                     _buildDetailCard(),
                     SizedBox(height: AppSpacing.detailCardTop),
-                  ] else
-                    const Spacer(),
-                  if (_isEncrypt) ...[
                     _buildContinueButton(context),
                     SizedBox(height: AppSpacing.resultSubtitleTopGap),
-                  ],
+                  ] else
+                    const Spacer(),
                   _buildDownloadButton(context),
                   SizedBox(height: AppSpacing.bottomSafeGap),
                 ],
@@ -90,14 +97,33 @@ class ResultScreen extends StatelessWidget {
     );
   }
 
-  /// الصورة مع الدايرة الخضرا اللي راكبة على حافتها.
+  /// صورة النتيجة، ومقاسها بيختلف بين التشفير وفك التشفير.
   Widget _buildNoisePreview(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 17.5),
-      child: SizedBox(
-        height: AppSpacing.resultImageHeight,
+    final radius = BorderRadius.circular(
+      _isEncrypt
+          ? AppSpacing.encryptionResultImageRadius
+          : AppSpacing.decryptionResultImageRadius,
+    );
+
+    return Center(
+      child: Container(
+        width: _isEncrypt
+            ? double.infinity
+            : AppSpacing.decryptionResultImageWidth,
+        height: _isEncrypt
+            ? AppSpacing.encryptionResultImageHeight
+            : AppSpacing.decryptionResultImageHeight,
+        margin: _isEncrypt
+            ? const EdgeInsets.symmetric(horizontal: 17.5)
+            : EdgeInsets.zero,
+        foregroundDecoration: _isEncrypt
+            ? null
+            : BoxDecoration(
+                borderRadius: radius,
+                border: Border.all(color: const Color(0xFF383838)),
+              ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(AppSpacing.resultImageRadius),
+          borderRadius: radius,
           child: _buildPreviewContent(context),
         ),
       ),

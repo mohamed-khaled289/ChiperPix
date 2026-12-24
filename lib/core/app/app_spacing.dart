@@ -134,17 +134,25 @@ abstract final class AppSpacing {
   static double get splashHiddenTopGap => 28.h;
 
   // شاشة النتيجة.
-  static double get resultHeaderTop => 12.h;
-  static double get resultImageTop => 24.h;
-  static double get resultImageHeight => 200.h;
-  static double get resultImageRadius => 20.r;
-  static double get resultCheckSize => 32.r;
+  // Encryption Result
+  static double get encryptionResultHeaderTop => 12.h;
+  static double get encryptionResultImageTop => 24.h;
+  static double get encryptionResultImageHeight => 200.h;
+  static double get encryptionResultImageRadius => 20.r;
+  static double get encryptionResultCheckSize => 32.r;
+
+  // Decryption Result
+  static double get decryptionResultHeaderTop => 12.h;
+  static double get decryptionResultImageTop => 24.h;
+  static double get decryptionResultImageWidth => 310.w;
+  static double get decryptionResultImageHeight => 240.h;
+  static double get decryptionResultImageRadius => 20.r;
 
   /// نص الدايرة الخضرا اللي بينزل تحت حافة الصورة.
   static double get resultCheckOverlap => 0.h;
-  static double get resultTitleTopGap => 8.h;
+  static double get resultTitleTopGap => 40.h;
   static double get resultTitleSize => 18.sp;
-  static double get resultSubtitleTopGap => 8.h;
+  static double get resultSubtitleTopGap => 12.h;
   static double get resultSubtitleSize => 15.sp;
 
   // كارت التفاصيل.

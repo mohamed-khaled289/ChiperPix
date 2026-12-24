@@ -56,7 +56,7 @@ class ScreenHeader extends StatelessWidget {
     final words = title.split(' ');
 
     // أي عنوان مش من كلمتين يتعرض عادي
-    if (words.length != 2) {
+    if (words.length != 2 || words[1] != 'Image') {
       return Text(title, style: AppTextStyles.screenTitle);
     }
 
