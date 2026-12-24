@@ -41,10 +41,10 @@ class HomeActionSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          height: AppSpacing.successStripSlotHeight,
-          child: showSuccess ? const DecryptSuccessStrip() : null,
-        ),
+        // SizedBox(
+        //   height: AppSpacing.successStripSlotHeight,
+        //   child: showSuccess ? const DecryptSuccessStrip() : null,
+        // ),
         PasswordField(controller: passwordController),
         SizedBox(height: AppSpacing.actionButtonTopGap),
         PrimaryGradientButton(

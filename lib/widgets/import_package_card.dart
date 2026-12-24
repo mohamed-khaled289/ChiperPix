@@ -64,7 +64,7 @@ class ImportPackageCard extends StatelessWidget {
                     ),
                   ),
                   const Text(
-                    'tap to change',
+                    'Tap to change',
                     style: TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 11,
@@ -95,7 +95,7 @@ class ImportPackageCard extends StatelessWidget {
                     ),
                   ),
                   const Text(
-                    'tap to change',
+                    'Tap to change',
                     style: TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 11,
