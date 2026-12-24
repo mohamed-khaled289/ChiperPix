@@ -9,6 +9,12 @@ and shared as an ordinary PNG file. Anyone who has the file and the correct
 password can restore the original image exactly. A wrong password, or any
 change to the encrypted file, is detected and decryption is refused.
 
+## Screenshots
+
+| Splash | Encrypt | Encryption Result | Decrypt | Decryption Result |
+|---|---|---|---|---|
+| <img src="docs/screenshots/splash.png" width="160"> | <img src="docs/screenshots/encrypt.png" width="160"> | <img src="docs/screenshots/encryption_result.png" width="160"> | <img src="docs/screenshots/decrypt.png" width="160"> | <img src="docs/screenshots/decryption_result.png" width="160"> |
+
 ## What the app does
 
 - **Encrypt Image** — choose a photo, enter a password, and get an
