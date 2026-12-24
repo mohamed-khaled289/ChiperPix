@@ -49,7 +49,7 @@ class HomeActionSection extends StatelessWidget {
         SizedBox(height: AppSpacing.actionButtonTopGap),
         PrimaryGradientButton(
           label: isEncrypt ? 'Encrypt Image' : 'Decrypt Image',
-          icon: AppIcons.lockFilled,
+          svgIcon: AppAssets.encryptLockIcon,
           gradient: AppColors.actionButtonGradient,
           isLoading: isWorking,
           labelWidth: AppSpacing.actionButtonLabelWidth,

@@ -264,7 +264,7 @@ class ResultScreen extends StatelessWidget {
   Widget _buildContinueButton(BuildContext context) {
     return PrimaryGradientButton(
       label: _isEncrypt ? 'Decrypt This Image' : 'Encrypt This Image',
-      icon: _isEncrypt ? AppIcons.lock : AppIcons.lockFilled,
+      svgIcon: AppAssets.encryptLockIcon,
       gradient: AppColors.actionButtonGradient,
       height: AppSpacing.downloadButtonHeight,
       radius: AppSpacing.downloadButtonRadius,

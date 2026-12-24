@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../core/core.dart';
 
@@ -39,10 +40,14 @@ class _PasswordFieldState extends State<PasswordField> {
       ),
       child: Row(
         children: [
-          Icon(
-            AppIcons.lock,
-            size: AppSpacing.passwordIconSize,
-            color: AppColors.fieldGrey,
+          SvgPicture.asset(
+            AppAssets.encryptLockIcon,
+            width: AppSpacing.passwordIconSize,
+            height: AppSpacing.passwordIconSize,
+            colorFilter: const ColorFilter.mode(
+              AppColors.fieldGrey,
+              BlendMode.srcIn,
+            ),
           ),
           SizedBox(width: AppSpacing.passwordIconGap),
           Expanded(
