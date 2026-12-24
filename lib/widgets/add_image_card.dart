@@ -59,7 +59,10 @@ class AddImageCard extends StatelessWidget {
               ),
             )
           : Column(
+              // mainAxisAlignment: MainAxisAlignment.start,
               children: [
+                SizedBox(height: 14.h),
+
                 const Text(
                   'Add An Image',
                   style: TextStyle(
@@ -126,30 +129,33 @@ class _OptionTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppSpacing.addImageTileRadius),
         ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          // mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(height: 13.h),
+
             Image.asset(
               icon,
-              width: AppSpacing.addImageIconSize,
-              height: AppSpacing.addImageIconSize,
+              width: AppSpacing.addImageIconSizeforencryption,
+              height: AppSpacing.addImageIconSizeforencryption,
             ),
-            SizedBox(height: 9.h),
+            SizedBox(height: 10.h),
             Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Inter',
-                fontSize: 12,
+                fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
                 color: AppColors.white,
                 height: 1.2,
               ),
             ),
+            SizedBox(height: 13.h),
+
             Text(
               subtitle,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Inter',
-                fontSize: 8,
+                fontSize: 8.sp,
                 color: Color(0xFFD6D6D6),
                 height: 1.2,
               ),

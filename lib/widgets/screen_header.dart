@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../core/core.dart';
 
@@ -24,6 +25,7 @@ class ScreenHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
+      width: double.infinity,
       height: AppSpacing.headerHeight,
       child: Stack(
         alignment: Alignment.center,
@@ -44,16 +46,35 @@ class ScreenHeader extends StatelessWidget {
                 ),
               ),
             ),
-          SizedBox(
-            width: AppSpacing.headerTitleWidth,
-            child: Text(
-              title,
-              style: AppTextStyles.screenTitle,
-              textAlign: TextAlign.left,
-            ),
-          ),
+          _buildTitle(),
         ],
       ),
+    );
+  }
+
+  Widget _buildTitle() {
+    final words = title.split(' ');
+
+    // أي عنوان مش من كلمتين يتعرض عادي
+    if (words.length != 2) {
+      return Text(title, style: AppTextStyles.screenTitle);
+    }
+
+    return Row(
+      textDirection: TextDirection.ltr,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        SizedBox(
+          width: 90.w, // عرض ثابت للكلمة الأولى
+          child: Text(
+            words[0],
+            style: AppTextStyles.screenTitle,
+            textAlign: TextAlign.right,
+            softWrap: false,
+          ),
+        ),
+        Text(' ${words[1]}', style: AppTextStyles.screenTitle),
+      ],
     );
   }
 }

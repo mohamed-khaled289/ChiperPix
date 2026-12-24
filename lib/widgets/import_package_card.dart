@@ -61,61 +61,54 @@ class ImportPackageCard extends StatelessWidget {
               )
             : Column(
                 children: [
-                  const Text(
-                    'Import Encrypted Package',
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.white,
-                      height: 24 / 16,
-                    ),
-                  ),
-                  SizedBox(height: 14.h),
+                  // const Text(
+                  //   'Import Encrypted Package',
+                  //   style: TextStyle(
+                  //     fontFamily: 'Inter',
+                  //     fontSize: 16,
+                  //     fontWeight: FontWeight.w700,
+                  //     color: AppColors.white,
+                  //     height: 24 / 16,
+                  //   ),
+                  // ),
+                  // SizedBox(height: 14.h),
                   Expanded(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.tabInactive.withValues(alpha: 0.7333),
-                        border: Border.all(color: AppColors.cardBorder),
-                        borderRadius: BorderRadius.circular(
-                          AppSpacing.addImageTileRadius,
+                    child: Column(
+                      // mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(height: 13.h),
+                        Image.asset(
+                          AppAssets.importImageIcon,
+                          width: AppSpacing.addImageIconSizefordecryption,
+                          height: AppSpacing.addImageIconSizefordecryption,
                         ),
-                      ),
-                      child: Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SizedBox(height: 13.h),
-                            Image.asset(
-                              AppAssets.importImageIcon,
-                              width: AppSpacing.addImageIconSize,
-                              height: AppSpacing.addImageIconSize,
-                            ),
-                            SizedBox(height: 9.h),
-                            Text(
-                              file == null ? 'Import Image' : file.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontFamily: 'Inter',
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.white,
-                                height: 1.2,
-                              ),
-                            ),
-                            const Text(
-                              'Choose Your Encrypted File',
-                              style: TextStyle(
-                                fontFamily: 'Inter',
-                                fontSize: 8,
-                                color: Color(0xFFD6D6D6),
-                                height: 1.2,
-                              ),
-                            ),
-                          ],
+                        SizedBox(height: 18.h),
+                        Text(
+                          file == null ? 'import encrypted package' : file.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Inter',
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.white,
+                            height: 24 / 16,
+                          ),
                         ),
-                      ),
+                        SizedBox(height: 45.h),
+
+                        Text(
+                          'Choose Your Encrypted File image',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontFamily: 'Inter',
+                            fontSize: 10.sp,
+                            color: const Color(0xffD6D6D6),
+                            height: 1.2,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
