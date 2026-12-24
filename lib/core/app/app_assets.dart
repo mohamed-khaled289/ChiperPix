@@ -25,6 +25,7 @@ abstract final class AppAssets {
   static const keyDerivationIcon = 'assets/icons/key_derivation.svg';
   static const entropyIcon = 'assets/icons/entropy.svg';
   static const hexPreviewIcon = 'assets/icons/hex_preview.svg';
+  static const downloadIcon = 'assets/icons/downloadicon.svg';
 
   /// مسار أي صورة في مجلد الصور بالاسم.
   static String image(String fileName) => 'assets/images/$fileName';

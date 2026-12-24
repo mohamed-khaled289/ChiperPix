@@ -148,7 +148,7 @@ abstract final class AppSpacing {
   static double get resultSubtitleSize => 15.sp;
 
   // كارت التفاصيل.
-  static double get detailCardTop => 16.h;
+  static double get detailCardTop => 28.h;
   static double get detailCardPadding => 14.w;
   static double get detailCardVerticalPadding => 0.h;
   static double get detailCardRadius => 16.r;
@@ -173,7 +173,7 @@ abstract final class AppSpacing {
 
   /// المسافة من آخر عنصر لآخر الشاشة، بعد ما SafeArea
   /// بتشيل مساحة زرار الهوم على الآيفون.
-  static double get bottomSafeGap => 16.h;
+  static double get bottomSafeGap => 10.h;
 
   /// الخط الفاصل في كارت التفاصيل خط شعرة، فبيفضل 1 بكسل
   /// منطقي على كل الأجهزة: لو اتكبّر مع الشاشة هيبقى خط تقيل

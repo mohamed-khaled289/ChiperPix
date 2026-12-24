@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../core/core.dart';
 
@@ -19,6 +20,7 @@ class PrimaryGradientButton extends StatelessWidget {
     this.textStyle,
     this.isLoading = false,
     this.labelWidth,
+    this.svgIcon,
     super.key,
   });
 
@@ -43,6 +45,9 @@ class PrimaryGradientButton extends StatelessWidget {
   /// عرض ثابت للنص عشان الأيقونة والكلام ما يتحركوش
   /// لما النص يتغير بين التابين.
   final double? labelWidth;
+
+  /// أيقونة SVG أصلية بدل أيقونة Material.
+  final String? svgIcon;
 
   bool get _isEnabled => onPressed != null && !isLoading;
 
@@ -84,7 +89,18 @@ class PrimaryGradientButton extends StatelessWidget {
                     ),
                   ),
                 )
-              else if (iconData != null) ...[
+              else if (svgIcon != null) ...[
+                SvgPicture.asset(
+                  svgIcon!,
+                  width: AppSpacing.actionIconSize,
+                  height: AppSpacing.actionIconSize,
+                  colorFilter: const ColorFilter.mode(
+                    AppColors.white,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                SizedBox(width: AppSpacing.actionIconGap),
+              ] else if (iconData != null) ...[
                 Icon(
                   iconData,
                   size: AppSpacing.actionIconSize,

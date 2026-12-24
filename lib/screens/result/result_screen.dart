@@ -33,7 +33,7 @@ class ResultScreen extends StatelessWidget {
       : 'Image Decrypted Successfully!';
 
   String get _subtitle => _isEncrypt
-      ? 'Your image is now secure and ready to share.'
+      ? 'Your image is now secure.'
       : 'Your original image has been restored.';
 
   String get _downloadLabel =>
@@ -67,16 +67,6 @@ class ResultScreen extends StatelessWidget {
                         : 'Decryption Result',
                   ),
                   SizedBox(height: AppSpacing.resultImageTop),
-                  Text(
-                    _isEncrypt ? 'Encrypted Image' : 'Decrypted Image',
-                    style: const TextStyle(
-                      fontFamily: 'Inter',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.white,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
                   _buildNoisePreview(context),
                   _buildStatusText(),
                   if (_isEncrypt) ...[
@@ -175,7 +165,6 @@ class ResultScreen extends StatelessWidget {
   Widget _buildStatusText() {
     return Column(
       children: [
-        const SuccessBadge(),
         SizedBox(height: AppSpacing.resultTitleTopGap),
         Text(
           _title,
@@ -236,7 +225,7 @@ class ResultScreen extends StatelessWidget {
   Widget _buildDownloadButton(BuildContext context) {
     return PrimaryGradientButton(
       label: _downloadLabel,
-      icon: AppIcons.download,
+      svgIcon: AppAssets.downloadIcon,
       gradient: AppColors.downloadGradient,
       height: AppSpacing.downloadButtonHeight,
       radius: AppSpacing.downloadButtonRadius,
