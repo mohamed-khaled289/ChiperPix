@@ -9,7 +9,7 @@ import '../core/core.dart';
 class PasswordField extends StatefulWidget {
   const PasswordField({
     required this.controller,
-    this.hint = 'Enter Password',
+    this.hint = 'Enter your password',
     super.key,
   });
 

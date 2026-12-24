@@ -29,12 +29,12 @@ class ResultScreen extends StatelessWidget {
   bool get _isEncrypt => mode.isEncrypt;
 
   String get _title => _isEncrypt
-      ? 'Image Encrypted Successfully'
+      ? 'Image Encrypted Successfully!'
       : 'Image Decrypted Successfully!';
 
   String get _subtitle => _isEncrypt
-      ? 'Your image is now secure.'
-      : 'Your original image is ready.';
+      ? 'Your image is now secure and ready to share.'
+      : 'Your original image has been restored.';
 
   String get _downloadLabel =>
       _isEncrypt ? 'Download Encrypted Package' : 'Download Image';
@@ -67,6 +67,16 @@ class ResultScreen extends StatelessWidget {
                         : 'Decryption Result',
                   ),
                   SizedBox(height: AppSpacing.resultImageTop),
+                  Text(
+                    _isEncrypt ? 'Encrypted Image' : 'Decrypted Image',
+                    style: const TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                   _buildNoisePreview(context),
                   _buildStatusText(),
                   if (_isEncrypt) ...[
@@ -165,6 +175,7 @@ class ResultScreen extends StatelessWidget {
   Widget _buildStatusText() {
     return Column(
       children: [
+        const SuccessBadge(),
         SizedBox(height: AppSpacing.resultTitleTopGap),
         Text(
           _title,
