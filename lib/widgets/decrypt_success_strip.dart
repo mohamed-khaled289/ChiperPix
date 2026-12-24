@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/core.dart';
-import '../../../widgets/success_badge.dart';
+import '../core/core.dart';
+import 'success_badge.dart';
 
 /// سطر النجاح اللي بيظهر تحت الزر بعد فك التشفير.
 class DecryptSuccessStrip extends StatelessWidget {

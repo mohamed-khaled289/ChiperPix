@@ -2,12 +2,12 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
-import '../../../core/core.dart';
-import '../../../models/imported_file.dart';
-import '../../../widgets/add_image_card.dart';
-import '../../../widgets/import_package_card.dart';
-import '../../../widgets/screen_header.dart';
-import '../../../widgets/segmented_tab_bar.dart';
+import '../core/core.dart';
+import '../models/imported_file.dart';
+import 'add_image_card.dart';
+import 'import_package_card.dart';
+import 'screen_header.dart';
+import 'segmented_tab_bar.dart';
 
 /// الجزء العلوي من الشاشة الرئيسية: العنوان، التابين،
 /// وصندوق اختيار الملف.

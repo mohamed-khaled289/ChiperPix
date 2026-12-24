@@ -6,8 +6,8 @@ import '../../core/core.dart';
 import '../../core/util/safe_action.dart';
 import '../../models/encryption_result.dart';
 import 'home_controller.dart';
-import 'widgets/home_action_section.dart';
-import 'widgets/home_top_section.dart';
+import '../../widgets/home_action_section.dart';
+import '../../widgets/home_top_section.dart';
 
 /// الشاشة الرئيسية (screen 6 و screen 7 في التصميم).
 ///

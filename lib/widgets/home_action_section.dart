@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/core.dart';
-import '../../../widgets/password_field.dart';
-import '../../../widgets/primary_gradient_button.dart';
+import '../core/core.dart';
+import 'password_field.dart';
+import 'primary_gradient_button.dart';
 import 'decrypt_success_strip.dart';
 
 /// الجزء السفلي من الشاشة الرئيسية: كلمة السر، زر الحركة،
