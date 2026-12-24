@@ -7,5 +7,5 @@ abstract final class AppDurations {
   static const medium = Duration(milliseconds: 350);
 
   /// مدة شاشة البداية قبل ما تروح للشاشة الرئيسية.
-  static const splash = Duration(seconds: 2);
+  static const splash = Duration(seconds: 3);
 }

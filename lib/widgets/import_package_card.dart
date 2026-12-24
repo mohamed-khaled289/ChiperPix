@@ -121,13 +121,13 @@ class ImportPackageCard extends StatelessWidget {
                     child: Column(
                       // mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        SizedBox(height: 13.h),
+                        SizedBox(height: 15.h),
                         Image.asset(
                           AppAssets.importImageIcon,
                           width: AppSpacing.addImageIconSizefordecryption,
                           height: AppSpacing.addImageIconSizefordecryption,
                         ),
-                        SizedBox(height: 18.h),
+                        SizedBox(height: 17.h),
                         Text(
                           file == null ? 'import encrypted package' : file.name,
                           maxLines: 1,

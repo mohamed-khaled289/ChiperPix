@@ -127,11 +127,11 @@ abstract final class AppSpacing {
   static double get splashTop => 97.h;
   static double get splashLogoWidth => 298.w;
   static double get splashLogoHeight => 239.h;
-  static double get splashTitleTopGap => 85.h;
+  static double get splashTitleTopGap => 70.h;
   static double get splashTitleSize => 40.sp;
   static double get splashTaglineTopGap => 10.h;
   static double get splashTaglineSize => 18.sp;
-  static double get splashHiddenTopGap => 28.h;
+  static double get splashHiddenTopGap => 280.h;
 
   // شاشة النتيجة.
   // Encryption Result

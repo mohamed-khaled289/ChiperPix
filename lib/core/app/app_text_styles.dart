@@ -94,7 +94,7 @@ abstract final class AppTextStyles {
     fontSize: AppSpacing.splashTitleSize,
     fontFamily: 'Poppins',
     fontWeight: FontWeight.w700,
-    color: AppColors.white,
+    color: Color(0xffFFFFFF),
     letterSpacing: 1.5.sp,
     height: 60 / 40,
   );
