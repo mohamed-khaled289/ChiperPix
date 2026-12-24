@@ -36,7 +36,36 @@ class ImportPackageCard extends StatelessWidget {
       child: GestureDetector(
         onTap: onImport,
         behavior: HitTestBehavior.opaque,
-        child: restored != null
+        child: file != null && restored == null
+            ? Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(10.r),
+                      child: Image.memory(
+                        file.bytes,
+                        fit: BoxFit.contain,
+                        filterQuality: FilterQuality.none,
+                        errorBuilder: (context, error, stack) =>
+                            const Icon(Icons.lock, color: AppColors.white),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 9.h),
+                  Text(
+                    '${file.name} — tap to change',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.white,
+                    ),
+                  ),
+                ],
+              )
+            : restored != null
             ? Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

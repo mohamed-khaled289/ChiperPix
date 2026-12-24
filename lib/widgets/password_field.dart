@@ -72,7 +72,7 @@ class _PasswordFieldState extends State<PasswordField> {
             child: Padding(
               padding: EdgeInsets.only(left: AppSpacing.passwordEyePadding),
               child: Icon(
-                _obscured ? AppIcons.showPassword : AppIcons.hidePassword,
+                _obscured ? AppIcons.hidePassword : AppIcons.showPassword,
                 size: AppSpacing.passwordIconSize,
                 color: AppColors.fieldGrey,
               ),

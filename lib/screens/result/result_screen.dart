@@ -34,7 +34,7 @@ class ResultScreen extends StatelessWidget {
 
   String get _subtitle => _isEncrypt
       ? 'Your image is now secure.'
-      : 'Your original image has been restored.';
+      : 'Your original image is ready.';
 
   String get _downloadLabel =>
       _isEncrypt ? 'Download Encrypted Package' : 'Download Image';
